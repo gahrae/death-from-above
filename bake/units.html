@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Unit sprite bake</title>
+<body style="background:#222;color:#ccc;font:12px monospace">
+<pre id="log"></pre>
+<script type="module">
+import { bakeUnitAtlases } from '../src/gfx/bake/units.js';
+const params = new URLSearchParams(location.search);
+const names = (params.get('sets') || '').split(',').filter(Boolean);
+const logEl = document.getElementById('log');
+const log = (s) => { logEl.textContent += s + '\n'; console.log(s); };
+const gl = document.createElement('canvas').getContext('webgl2');
+window.__units = { done: false };
+bakeUnitAtlases(gl, '../build/units/', names, log)
+  .then((out) => { window.__units = { done: true, out }; log('done'); })
+  .catch((e) => { window.__units = { done: true, error: String(e && e.stack || e) }; log('error ' + e); });
+</script>

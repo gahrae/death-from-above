@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Death From Above</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: 'B612'; src: url('assets/fonts/B612-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'B612'; src: url('assets/fonts/B612-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'B612 Mono'; src: url('assets/fonts/B612Mono-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'B612 Mono'; src: url('assets/fonts/B612Mono-Bold.ttf') format('truetype'); font-weight: 700; }
+  :root { --hud: #f0b860; --slate: #1d2023; --slate2: #2a2e31; --rule: #4a5054; --text: #d8d6cc; --dim: #8d8f88; --warn: #e2553f; }
+  html, body { margin: 0; height: 100%; background: #0e1011; overflow: hidden; }
+  body { font-family: 'B612', monospace; color: var(--text); }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  #loading { background: #0e1011; flex-direction: column; gap: 14px; pointer-events: auto; }
+  #loading h1 { font-weight: 700; font-size: 22px; letter-spacing: 0.28em; margin: 0; color: var(--text); }
+  #loading .bar { width: 360px; height: 3px; background: var(--slate2); }
+  #loading .bar div { height: 100%; width: 0; background: var(--hud); transition: width 0.15s linear; }
+  #loading .stage { font-family: 'B612 Mono', monospace; font-size: 12px; color: var(--dim); letter-spacing: 0.08em; min-height: 1.2em; }
+  #loading.error .stage { color: var(--warn); white-space: pre-wrap; max-width: 720px; text-align: left; }
+  #hud-text { position: fixed; left: 12px; bottom: 10px; font-family: 'B612 Mono', monospace; font-size: 12px; color: var(--hud);
+    text-shadow: 0 0 1px #000, 0 0 2px #000, 1px 1px 0 #000; pointer-events: none; white-space: pre; }
+  .hidden { display: none !important; }
+  #dev { position: fixed; top: 48px; right: 12px; width: 300px; padding: 10px; background: rgba(29, 32, 35, 0.92); border: 1px solid var(--rule);
+    font-family: 'B612 Mono', monospace; font-size: 11px; color: var(--text); display: flex; flex-wrap: wrap; gap: 6px; }
+  #dev .row { width: 100%; color: var(--dim); } #dev b { color: var(--hud); font-weight: 700; }
+  #dev button { font: inherit; background: var(--slate2); color: var(--text); border: 1px solid var(--rule); padding: 4px 6px; cursor: pointer; }
+  #dev button:hover { border-color: var(--hud); }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud-text"></div>
+<div id="loading" class="overlay"><h1>DEATH FROM ABOVE</h1><div class="bar"><div></div></div><div class="stage">starting</div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

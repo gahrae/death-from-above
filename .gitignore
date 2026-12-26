@@ -1,0 +1,33 @@
+# Design docs, references and notes for Claude live here and are never committed.
+docs/
+
+# Intermediate bake output (Blender renders etc.); final assets live in assets/
+build/
+
+# Other build / generated output
+dist/
+out/
+coverage/
+.cache/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+
+# Dependencies
+node_modules/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Local environment / secrets
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
