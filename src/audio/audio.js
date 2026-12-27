@@ -58,7 +58,7 @@ export class Audio {
     // wind by airspeed
     const wn = this.loopNoise(), hp = ctx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 900; hp.Q.value = 0.5; const wg = ctx.createGain(); wg.gain.value = 0;
     wn.connect(hp); hp.connect(wg); wg.connect(this.master);
-    this.rotor = { lfo, rotorGain, lp, wg, tg, bp };
+    this.rotor = { lfo, th, rotorGain, lp, wg, tg, bp };
   }
   /** Per frame: speed (m/s), climb (m/s), yaw rate. */
   update(g, world) {
@@ -67,9 +67,11 @@ export class Audio {
     this.ambience(g, world, t);
     if (!r) return;
     const sp = Math.hypot(g.vx, g.vy), load = Math.min(1, Math.hypot(g.ax, g.ay) / 9 + Math.abs(g.vz) / 60 + Math.abs(g.yawRate) * 0.4);
-    r.rotorGain.gain.setTargetAtTime(0.55 + 0.45 * load, t, 0.15);
-    r.lfo.frequency.setTargetAtTime(19.2 * (1 + 0.03 * load), t, 0.3);
-    r.lp.frequency.setTargetAtTime(380 + 500 * load, t, 0.2);
+    r.rotorGain.gain.setTargetAtTime(0.55 + 0.32 * load, t, 0.15); // the slap is spiky: more than this and its peaks clip
+    // the thump runs at exactly twice the blade rate with the same glide, so its phase against the slap never drifts
+    // (left to drift, the two lined up about once a second under load and the peaks hit the limiter and soft clip)
+    const bpf = 19.2 * (1 + 0.03 * load); r.lfo.frequency.setTargetAtTime(bpf, t, 0.3); r.th.frequency.setTargetAtTime(2 * bpf, t, 0.3);
+    r.lp.frequency.setTargetAtTime(380 + 240 * load, t, 0.2);
     r.wg.gain.setTargetAtTime(Math.min(0.12, sp / 42 * 0.1), t, 0.3);
     r.bp.frequency.setTargetAtTime(1400 * (1 + 0.1 * load), t, 0.4); r.tg.gain.setTargetAtTime(0.014 + 0.012 * load, t, 0.3);
   }
